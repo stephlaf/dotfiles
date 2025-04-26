@@ -164,6 +164,14 @@ alias dotfiles="cd ~/code/stephlaf/dotfiles"
 alias hrc='heroku run "rails console -- --noautocomplete"'
 alias gsw="git switch"
 
+bspec() {
+  bundle exec rspec $1
+}
+
+bspecf() {
+  bundle exec rspec --only-failures $1
+}
+
 setopt PROMPT_CR
 setopt PROMPT_SP
 export PROMPT_EOL_MARK=""
