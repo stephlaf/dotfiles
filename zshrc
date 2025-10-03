@@ -96,28 +96,27 @@ autoload -U add-zsh-hook
 add-zsh-hook chpwd auto-switch-node-version
 auto-switch-node-version
 
-# # Call `nvm use` automatically in a directory with a `.nvmrc` file
-# autoload -U add-zsh-hook
-# load-nvmrc() {
-#   if nvm -v &> /dev/null; then
-#     local node_version="$(nvm version)"
-#     local nvmrc_path="$(nvm_find_nvmrc)"
+# Automatically use .nvmrc when present
+autoload -U add-zsh-hook
+load-nvmrc() {
+  local node_version="$(nvm version)"
+  local nvmrc_path="$(nvm_find_nvmrc)"
 
-#     if [ -n "$nvmrc_path" ]; then
-#       local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
+  if [ -n "$nvmrc_path" ]; then
+    local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
 
-#       if [ "$nvmrc_node_version" = "N/A" ]; then
-#         nvm install
-#       elif [ "$nvmrc_node_version" != "$node_version" ]; then
-#         nvm use --silent
-#       fi
-#     elif [ "$node_version" != "$(nvm version default)" ]; then
-#       nvm use default --silent
-#     fi
-#   fi
-# }
-# type -a nvm > /dev/null && add-zsh-hook chpwd load-nvmrc
-# type -a nvm > /dev/null && load-nvmrc
+    if [ "$nvmrc_node_version" = "N/A" ]; then
+      nvm install
+    elif [ "$nvmrc_node_version" != "$node_version" ]; then
+      nvm use
+    fi
+  elif [ "$node_version" != "$(nvm version default)" ]; then
+    echo "Reverting to nvm default version"
+    nvm use default
+  fi
+}
+add-zsh-hook chpwd load-nvmrc
+load-nvmrc
 
 # Rails and Ruby uses the local `bin` folder to store binstubs.
 # So instead of running `bin/rails` like the doc says, just run `rails`
@@ -157,6 +156,7 @@ export NVM_DIR="$HOME/.nvm"
 
 alias code="/Applications/Visual\ Studio\ Code.app/contents/Resources/app/bin/code"
 alias ctt='code .'
+alias cur='cursor .'
 alias git_souquez_les_artimuses="open 'https://www.youtube.com/clip/UgkxB9-CfrjcA5OEMAlokTbQYIEdv8-YuPvk'"
 alias teach="cd ~/Dropbox/Documents/coding/le_wagon && ll"
 alias coding="cd ~/Dropbox/Documents/coding && ll"
