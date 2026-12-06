@@ -155,8 +155,8 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 alias code="/Applications/Visual\ Studio\ Code.app/contents/Resources/app/bin/code"
-alias cursor="/Applications/Cursor.app/Contents/Resources/app/bin/code"
 alias ctt='code .'
+alias cursor="/Applications/Cursor.app/Contents/Resources/app/bin/code"
 alias cur='cursor .'
 alias git_souquez_les_artimuses="open 'https://www.youtube.com/clip/UgkxB9-CfrjcA5OEMAlokTbQYIEdv8-YuPvk'"
 alias teach="cd ~/Dropbox/Documents/coding/le_wagon && ll"
