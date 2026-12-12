@@ -164,6 +164,7 @@ alias coding="cd ~/Dropbox/Documents/coding && ll"
 alias dotfiles="cd ~/code/stephlaf/dotfiles"
 alias hrc='heroku run "rails console -- --noautocomplete"'
 alias gsw="git switch"
+alias loadenv="direnv allow"
 
 bspec() {
   bundle exec rspec $1
@@ -183,3 +184,4 @@ export PATH=$PATH:/Users/stephlaf/.spicetify
 export BUNDLER_EDITOR="'/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl' -a"
 
 source ~/.zsh/completion/scalingo_complete.zsh
+eval "$(direnv hook zsh)"
