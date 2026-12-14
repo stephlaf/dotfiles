@@ -185,3 +185,10 @@ export BUNDLER_EDITOR="'/Applications/Sublime Text.app/Contents/SharedSupport/bi
 
 source ~/.zsh/completion/scalingo_complete.zsh
 eval "$(direnv hook zsh)"
+
+export AIRTABLE_TOKEN=$(security find-generic-password -a "$USER" -s "AIRTABLE_TOKEN" -w)
+export OPENAI_ACCESS_TOKEN=$(security find-generic-password -a "$USER" -s "OPENAI_ACCESS_TOKEN" -w)
+export SCRAPING_BEE_API_KEY=$(security find-generic-password -a "$USER" -s "SCRAPING_BEE_API_KEY" -w)
+export WORKFLOW_TOKEN=$(security find-generic-password -a "$USER" -s "WORKFLOW_TOKEN" -w)
+export GRIMPOUILLE_API_TOKEN=$(security find-generic-password -a "$USER" -s "GRIMPOUILLE_API_TOKEN" -w)
+export GRIMPOUILLE_BASE_URL=$(security find-generic-password -a "$USER" -s "GRIMPOUILLE_BASE_URL" -w)
